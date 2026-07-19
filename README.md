@@ -31,8 +31,8 @@ Configure your **vcpkg-configuration.json** file.
 	git commit -m "Port: CoD4DM1"
 	git rev-parse HEAD:ports/cod4dm1
 	update versions
-	git add versions
 	update baseline.json
+	git add versions
 	git commit --amend --no-edit
 
 ## Contributors
