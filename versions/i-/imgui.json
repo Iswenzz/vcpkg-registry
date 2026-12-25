@@ -4,6 +4,7 @@
 		{ "version": "1.90.7", "git-tree": "87984bc0b8a56a1f6d89dc2eed5264354c0e5b95" },
 		{ "version": "1.92.3", "git-tree": "2fc542d5153b34cb7327a05a2a5ca4064b6732e0" },
 		{ "version": "1.92.3", "port-version": 1, "git-tree": "2b093ffc61fd468114a68f6895167a4182190c79" },
-		{ "version": "1.92.8", "git-tree": "10f28e5a32e4f97c6dc92a2c12c5cfa87192351b" }
+		{ "version": "1.92.8", "git-tree": "10f28e5a32e4f97c6dc92a2c12c5cfa87192351b" },
+		{ "version": "1.92.8", "port-version": 1, "git-tree": "4c00e0d855a96acf6387acf3726c7ec567cde763" }
 	]
 }

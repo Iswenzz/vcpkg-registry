@@ -3,7 +3,7 @@ if("docking-experimental" IN_LIST FEATURES)
 		OUT_SOURCE_PATH SOURCE_PATH
 		REPO ocornut/imgui
 		REF "v${VERSION}-docking"
-		SHA512 a700d6e4daa2f2d2bc0a61f96c813da03f9d0d6508bc077679d1acea08f546c913d2409008437dea5d993657f10a9e7077725d65bc55b7fb14d7ff6b52ff05d4
+		SHA512 927ecf72f00a228e0899d5b8008575b44748c49b083b9425b5f2a6b4490a9900eae111afad23f2bf0a1c9c62cf1fea80c903eb3076d7e7ea901a5625f09df78e
 		HEAD_REF docking
 	)
 else()
@@ -84,14 +84,16 @@ if("test-engine" IN_LIST FEATURES)
 		OUT_SOURCE_PATH TEST_ENGINE_SOURCE_PATH
 		REPO ocornut/imgui_test_engine
 		REF "v${VERSION}"
-		SHA512 0c3b11f46f7ed259e0bf2b0634848aee1fe0b34609349b30f445dd774c739690df4cf12498895f0734b16084be4d32ae80e9e2ada291dd88f7d4fad8fda49a2b
+		SHA512 3a31bd3e1f86679ee60fc765971e96f76e05e530b3c7920aea284818604fd8a3cdf1fc7189e7e825a52a75446217ed6f1b2d7470d317799d381fb9019f14333b
 		HEAD_REF master
 	)
 	file(REMOVE_RECURSE "${SOURCE_PATH}/test-engine")
 	file(COPY "${TEST_ENGINE_SOURCE_PATH}/imgui_test_engine/" DESTINATION "${SOURCE_PATH}/test-engine")
 	file(REMOVE_RECURSE "${SOURCE_PATH}/test-engine/thirdparty/stb")
 	vcpkg_replace_string("${SOURCE_PATH}/test-engine/imgui_capture_tool.cpp" "//#define IMGUI_STB_IMAGE_WRITE_FILENAME \"my_folder/stb_image_write.h\"" "#define IMGUI_STB_IMAGE_WRITE_FILENAME <stb_image_write.h>\n#define STB_IMAGE_WRITE_STATIC")
-	vcpkg_replace_string("${SOURCE_PATH}/imconfig.h" "#pragma once" "#pragma  once\n\n#include \"imgui_te_imconfig.h\"")
+	# Included last: as a DLL its one declaration needs the IMGUI_API that imconfig.h sets further down.
+	file(APPEND "${SOURCE_PATH}/imconfig.h" "\n#include \"imgui_te_imconfig.h\"\n")
+	vcpkg_replace_string("${SOURCE_PATH}/test-engine/imgui_te_imconfig.h" "extern void ImGuiTestEngine_AssertLog" "#ifndef IMGUI_API\n#define IMGUI_API\n#endif\nIMGUI_API void ImGuiTestEngine_AssertLog")
 	vcpkg_replace_string("${SOURCE_PATH}/test-engine/imgui_te_imconfig.h" "#define IMGUI_TEST_ENGINE_ENABLE_COROUTINE_STDTHREAD_IMPL 0" "#define IMGUI_TEST_ENGINE_ENABLE_COROUTINE_STDTHREAD_IMPL 1")
 endif()
 
