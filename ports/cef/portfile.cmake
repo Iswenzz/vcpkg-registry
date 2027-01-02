@@ -6,9 +6,9 @@ if(VCPKG_TARGET_ARCHITECTURE STREQUAL "x86")
 	)
 elseif(VCPKG_TARGET_ARCHITECTURE STREQUAL "x64")
 	vcpkg_download_distfile(ARCHIVE
-		URLS https://cef-builds.spotifycdn.com/cef_binary_149.0.6%2Bg0d0eeb6%2Bchromium-149.0.7827.201_windows64.tar.bz2
-		FILENAME "cef_windows64.tar.bz2"
-		SHA512 66200e0050721e2d5df68fcd737daa48080ae616cc063d0cc452d0059ae9e355b5c50182fe532120ba19d92a91559db1a8b68f7ae51d5e281f189474bdf8da52
+		URLS https://cef-builds.spotifycdn.com/cef_binary_156.0.35%2Bgee5e2fa%2Bchromium-156.0.8078.149_windows64.tar.xz
+		FILENAME "cef_156.0.35_windows64.tar.xz"
+		SHA512 ad154d32b6b6765acb29f27125579d41b815f5a0a0137b3b9f08a61c24aad6fc6b2a9e07c5fda766baeb6b3220cb3b655afffbbfa3c62e167835f64e38e6b5b2
 	)
 else()
 	message(FATAL_ERROR "CEF does not support architecture: ${VCPKG_TARGET_ARCHITECTURE}")

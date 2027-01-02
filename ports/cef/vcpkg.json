@@ -1,6 +1,6 @@
 {
 	"name": "cef",
-	"version": "149.0.6",
+	"version": "156.0.35",
 	"dependencies": [
 		{ "name": "vcpkg-cmake", "host": true },
 		{ "name": "vcpkg-cmake-config", "host": true }
